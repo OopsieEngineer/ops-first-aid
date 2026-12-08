@@ -11,9 +11,14 @@ use std::time::{Duration, Instant};
 
 const DEFAULT_TIMEOUT_MS: u64 = 2000;
 
-fn usage() -> ExitCode {
+fn print_usage() {
     eprintln!("Usage: portcheck [--timeout MS] HOST:PORT [HOST:PORT ...]");
     eprintln!("Example: portcheck --timeout 500 example.com:443 localhost:5672");
+}
+
+/// Print usage and return the usage-error exit code.
+fn usage() -> ExitCode {
+    print_usage();
     ExitCode::from(2)
 }
 
@@ -42,7 +47,7 @@ fn main() -> ExitCode {
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "-h" | "--help" => {
-                usage();
+                print_usage();
                 return ExitCode::SUCCESS;
             }
             "-t" | "--timeout" => match args.next().and_then(|v| v.parse().ok()) {
